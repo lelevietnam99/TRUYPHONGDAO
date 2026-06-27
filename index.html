@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truy Phong Đao - Tổng Hợp Video Hướng Dẫn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #27ae60;
+            --text-color: #2c3e50;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            /* Hình nền cánh đồng thiên nhiên tuyệt đẹp từ Unsplash */
+            background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Tiêu đề trang */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: var(--bg-glass);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Lưới chứa các video */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Thẻ video (Card) */
+        .video-card {
+            background: var(--bg-glass);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Vùng chứa hình thu nhỏ (Thumbnail) */
+        .thumbnail-container {
+            position: relative;
+            width: 100%;
+            padding-top: 177%; /* Tỷ lệ 9:16 phù hợp với Video Shorts */
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        .thumbnail-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .video-card:hover .thumbnail-container img {
+            transform: scale(1.05);
+        }
+
+        /* Nút Play đè lên ảnh */
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-card:hover .play-icon {
+            opacity: 1;
+            background: rgba(229, 9, 20, 0.9); /* Đỏ Youtube khi hover */
+        }
+
+        .play-icon::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 15px 0 15px 25px;
+            border-color: transparent transparent transparent #ffffff;
+            margin-left: 5px;
+        }
+
+        /* Thông tin chữ bên dưới */
+        .video-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .video-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Truy Phong Đao</h1>
+        <p>Thầy Toàn Tĩnh | Tổng hợp video hướng dẫn các góc quay</p>
+    </header>
+
+    <div class="video-grid" id="videoGrid">
+        </div>
+</div>
+
+<script>
+    // Danh sách dữ liệu các bài quyền bạn đã cung cấp
+    const videoData = [
+        { id: "PvzTR2ftzcE", title: "1. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRƯỚC - PHẦN 1" },
+        { id: "ELD1KChUK-o", title: "2. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRƯỚC - PHẦN 2" },
+        { id: "qtCEcoYVcOE", title: "3. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRƯỚC - PHẦN 3" },
+        { id: "Zi1nszTVfBk", title: "4. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRƯỚC - PHẦN 4" },
+        { id: "U9WY42ARPjc", title: "5. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRƯỚC - PHẦN 5" },
+        { id: "sTIveccHol4", title: "6. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT PHẢI - PHẦN 1" },
+        { id: "V2RvyoVZ7hc", title: "7. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT PHẢI - PHẦN 2" },
+        { id: "h6HqgBkuOVY", title: "8. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT PHẢI - PHẦN 3" },
+        { id: "Hg8eOn3CHSM", title: "9. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT PHẢI - PHẦN 4" },
+        { id: "QKmQbFL9790", title: "10. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT PHẢI - PHẦN 5" },
+        { id: "3QZgsvmPqFo", title: "11. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRÁI - PHẦN 1" },
+        { id: "SD3MHr56Rpc", title: "12. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRÁI - PHẦN 2" },
+        { id: "xJv3nrEDfGs", title: "13. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRÁI - PHẦN 3" },
+        { id: "HJFAyEb5qhc", title: "14. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRÁI - PHẦN 4" },
+        { id: "9MlzsW_L5Ms", title: "15. TRUY PHONG ĐAO - THẦY TOÀN TĨNH - MẶT TRÁI - PHẦN 5" }
+    ];
+
+    const videoGrid = document.getElementById('videoGrid');
+
+    // Vòng lặp render tự động các thẻ video
+    videoData.forEach(video => {
+        // Tạo link Youtube Shorts chuẩn
+        const videoUrl = `https://youtube.com/shorts/${video.id}?feature=share`;
+        
+        // Lấy ảnh thumbnail chất lượng cao từ ID youtube
+        const thumbnailUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+
+        const cardHTML = `
+            <a href="${videoUrl}" target="_blank" class="video-card">
+                <div class="thumbnail-container">
+                    <img src="${thumbnailUrl}" alt="${video.title}">
+                    <div class="play-icon"></div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">${video.title}</div>
+                </div>
+            </a>
+        `;
+        
+        videoGrid.innerHTML += cardHTML;
+    });
+</script>
+
+</body>
+</html>
